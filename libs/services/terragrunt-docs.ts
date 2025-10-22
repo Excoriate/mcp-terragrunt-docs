@@ -80,12 +80,12 @@ export class TerragruntDocs {
 
   /**
    * Get all documentation categories from the Terragrunt repository
-   * Categories are represented as folders in the docs/_docs path
+   * Categories are represented as folders in the docs-starlight/src/content/docs path
    * @returns Promise with an array of documentation categories
    */
   async getDocCategories(): Promise<DocCategory[]> {
-    // The docs are stored in the 'docs/_docs' directory of the repo
-    const path = "docs/_docs";
+    // The docs are stored in the 'docs-starlight/src/content/docs' directory of the repo
+    const path = "docs-starlight/src/content/docs";
 
     try {
       const response = await this.client.get<GitHubContent[]>(

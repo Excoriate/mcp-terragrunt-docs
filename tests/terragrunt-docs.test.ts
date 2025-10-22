@@ -61,11 +61,11 @@ Deno.test("TerragruntDocs - getDocCategories", async () => {
     assertExists(category.url);
     assertExists(category.html_url);
 
-    // Verify the path matches the expected format (docs/_docs/*)
+    // Verify the path matches the expected format (docs-starlight/src/content/docs/*)
     assertEquals(
-      category.path.startsWith("docs/_docs/"),
+      category.path.startsWith("docs-starlight/src/content/docs/"),
       true,
-      `Category path should start with "docs/_docs/": ${category.path}`,
+      `Category path should start with "docs-starlight/src/content/docs/": ${category.path}`,
     );
 
     // Check that names are properly formatted (capitalized words without numbers)
@@ -145,9 +145,9 @@ Deno.test("TerragruntDocs - listDocumentsInCategory", async () => {
 
     // Verify the path matches the expected format
     assertEquals(
-      doc.path.startsWith("docs/_docs/"),
+      doc.path.startsWith("docs-starlight/src/content/docs/"),
       true,
-      `Document path should start with "docs/_docs/": ${doc.path}`,
+      `Document path should start with "docs-starlight/src/content/docs/": ${doc.path}`,
     );
   }
 });
