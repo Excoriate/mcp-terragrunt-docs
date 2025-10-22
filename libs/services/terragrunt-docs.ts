@@ -80,12 +80,12 @@ export class TerragruntDocs {
 
   /**
    * Get all documentation categories from the Terragrunt repository
-   * Categories are represented as folders in the docs/_docs path
+   * Categories are represented as folders in the docs-starlight/src/content/docs path
    * @returns Promise with an array of documentation categories
    */
   async getDocCategories(): Promise<DocCategory[]> {
-    // The docs are stored in the 'docs/_docs' directory of the repo
-    const path = "docs/_docs";
+    // The docs are stored in the 'docs-starlight/src/content/docs' directory of the repo
+    const path = "docs-starlight/src/content/docs";
 
     try {
       const response = await this.client.get<GitHubContent[]>(
@@ -117,7 +117,7 @@ export class TerragruntDocs {
   }
 
   /**
-   * List all markdown documents in a specific category
+   * List all markdown/mdx documents in a specific category
    * @param category The category name to list documents from
    * @returns Promise with an array of document summaries
    */
@@ -143,9 +143,9 @@ export class TerragruntDocs {
 
       const contents = response as GitHubContent[];
 
-      // Find and return only markdown files
+      // Find and return only markdown/mdx files
       const mdFiles = contents
-        .filter((item) => item.type === "file" && item.name.endsWith(".md"))
+        .filter((item) => item.type === "file" && (item.name.endsWith(".md") || item.name.endsWith(".mdx")))
         .map((file) => ({
           name: file.name,
           path: file.path,
@@ -165,7 +165,7 @@ export class TerragruntDocs {
   }
 
   /**
-   * Get a specific markdown document from a category
+   * Get a specific markdown/mdx document from a category
    * @param options The category and document to fetch
    * @returns Promise with the document content and metadata
    */
@@ -194,9 +194,9 @@ export class TerragruntDocs {
 
       const contents = response as GitHubContent[];
 
-      // Find markdown files
+      // Find markdown/mdx files
       const mdFiles = contents.filter(
-        (item) => item.type === "file" && item.name.endsWith(".md"),
+        (item) => item.type === "file" && (item.name.endsWith(".md") || item.name.endsWith(".mdx")),
       );
 
       const docNames = mdFiles.map(file => file.name);
@@ -260,7 +260,7 @@ export class TerragruntDocs {
   }
 
   /**
-   * Get all markdown documents in a specific category and merge their content
+   * Get all markdown/mdx documents in a specific category and merge their content
    * @param category The category name to get documents from
    * @returns Promise with the merged content of all documents in the category
    */
@@ -283,14 +283,14 @@ export class TerragruntDocs {
 
           // Format each document with a clear header - ensure consistent newline formatting
           // Use a consistent header pattern that our test can reliably match
-          return `\n\n## ${doc.name.replace(".md", "")}\n\n${fullDoc.content}`;
+          return `\n\n## ${doc.name.replace(/\.(md|mdx)$/, "")}\n\n${fullDoc.content}`;
         } catch (error) {
           // If we can't fetch a specific document, include an error message instead
           const errorMessage = error instanceof Error
             ? error.message
             : String(error);
           return `\n\n## ${
-            doc.name.replace(".md", "")
+            doc.name.replace(/\.(md|mdx)$/, "")
           } (Error)\n\nFailed to fetch document: ${errorMessage}`;
         }
       });
